@@ -47,6 +47,12 @@ export default function () {
 
   check(res, {
     'GET Posts - Status 200': () => res.status === OK,
-    'GET Posts - Response is array': () => res.body && Array.isArray(res.json())
+    'GET Posts - Response is array': () => {
+      try {
+        return res.status === OK && Array.isArray(res.json());
+      } catch (e) {
+        return false;
+      }
+    }
   });
 }
